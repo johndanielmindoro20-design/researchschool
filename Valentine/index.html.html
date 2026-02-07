@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine for Jena 💘</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      transition: background 1s ease;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 40px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      min-width: 350px;
+    }
+
+    .pixel-stage {
+      width: 420px;
+      height: 220px;
+      margin-bottom: 20px;
+    }
+
+    .jump-joy {
+      animation: jump 0.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes jump {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-35px); }
+    }
+
+    .dog-tail {
+      animation: wag 0.3s infinite alternate;
+      transform-origin: 172px 90px;
+    }
+
+    @keyframes wag {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(25deg); }
+    }
+
+    .speech-bubble {
+      animation: pop 2s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 2.5rem;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .btn-group {
+      position: relative;
+      width: 100%;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    button {
+      padding: 12px 35px;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 60px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+
+    #yes { background-color: #ff4d6d; color: white; }
+    #no { background-color: #9b59b6; color: white; position: relative; }
+
+    .heart-bg {
+      position: fixed;
+      bottom: -50px;
+      animation: float 4s linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Centering the Success UI specifically */
+    .success-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main-ui">
+    <div class="pixel-stage" id="pixel-box">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        
+        <g id="boy">
+          <rect x="30" y="22" width="26" height="12" fill="#2d1b0e"/> 
+          <rect x="32" y="34" width="22" height="18" fill="#D2B48C"/> 
+          <rect x="31" y="41" width="24" height="1" fill="#111"/> 
+          <rect x="32" y="41" width="8" height="5" fill="#111" fill-opacity="0.8"/>
+          <rect x="33" y="42" width="6" height="3" fill="#dff9fb" opacity="0.6"/>
+          <rect x="45" y="41" width="8" height="5" fill="#111" fill-opacity="0.8"/>
+          <rect x="46" y="42" width="6" height="3" fill="#dff9fb" opacity="0.6"/>
+          <path d="M40 48 L40 50 L46 50 L46 48" fill="none" stroke="#800000" stroke-width="1"/>
+          <rect x="35" y="52" width="16" height="24" fill="#48dbfb"/> 
+          <g id="boy-arms">
+            <rect x="32" y="52" width="3" height="18" fill="#D2B48C"/> 
+            <rect x="51" y="52" width="3" height="18" fill="#D2B48C"/> 
+          </g>
+          <rect x="37" y="76" width="5" height="18" fill="#2f3640"/> 
+          <rect x="44" y="76" width="5" height="18" fill="#2f3640"/>
+        </g>
+        
+        <g class="speech-bubble" id="bubble">
+          <rect x="75" y="10" width="30" height="18" rx="4" fill="white"/>
+          <path d="M90 28 L86 34 L94 28 Z" fill="white"/>
+          <rect x="81" y="17" width="3" height="3" fill="#ff4d6d"/>
+          <rect x="88" y="17" width="3" height="3" fill="#ff4d6d"/>
+          <rect x="95" y="17" width="3" height="3" fill="#ff4d6d"/>
+        </g>
+
+        <g id="girl">
+          <rect x="110" y="22" width="24" height="40" fill="#4b3621"/> 
+          <rect x="113" y="34" width="20" height="18" fill="#FFE4E1"/> 
+          <rect x="111" y="41" width="24" height="1" fill="#111"/> 
+          <rect x="112" y="41" width="8" height="5" fill="#111" fill-opacity="0.8"/>
+          <rect x="113" y="42" width="6" height="3" fill="#dff9fb" opacity="0.6"/>
+          <rect x="125" y="41" width="8" height="5" fill="#111" fill-opacity="0.8"/>
+          <rect x="126" y="42" width="6" height="3" fill="#dff9fb" opacity="0.6"/>
+          <path d="M119 48 L119 50 L125 50 L125 48" fill="none" stroke="#800000" stroke-width="1"/>
+          <rect x="116" y="52" width="14" height="26" fill="#ff9ff3"/> 
+          <g id="girl-arms">
+            <rect x="113" y="52" width="3" height="16" fill="#FFE4E1"/> 
+            <rect x="130" y="52" width="3" height="16" fill="#FFE4E1"/> 
+          </g>
+          <rect x="118" y="78" width="3" height="18" fill="#FFE4E1"/> 
+          <rect x="125" y="78" width="3" height="18" fill="#FFE4E1"/> 
+        </g>
+
+        <g id="dog">
+          <rect x="155" y="85" width="20" height="12" fill="#ffffff"/>
+          <rect x="162" y="75" width="14" height="12" fill="#ffffff"/>
+          <rect x="160" y="75" width="4" height="8" fill="#ffcce6"/>
+          <rect x="174" y="75" width="4" height="8" fill="#ffcce6"/>
+          <rect x="166" y="80" width="2" height="2" fill="#000"/>
+          <rect x="171" y="80" width="2" height="2" fill="#000"/>
+          <rect x="169" y="83" width="1" height="1" fill="#000"/>
+          <rect x="157" y="97" width="4" height="4" fill="#ffffff"/>
+          <rect x="169" y="97" width="4" height="4" fill="#ffffff"/>
+          <rect class="dog-tail" x="148" y="83" width="8" height="4" fill="#ffcce6"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 id="main-text">Will you be my Valentine, Jena? 💘</h1>
+
+    <div class="btn-group" id="buttons">
+      <button id="yes" onclick="yesClicked()">Yes 😁</button>
+      <button id="no" onmouseover="moveNo()">No 😈</button>
+    </div>
+  </div>
+
+  <script>
+    const herName = "Jena";
+    let yesScale = 1;
+    let noMoved = false;
+
+    setInterval(createHeart, 450);
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const yesBtn = document.getElementById("yes");
+      if (!noMoved) { noBtn.style.position = 'fixed'; noMoved = true; }
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+      yesScale += 0.35;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function yesClicked() {
+      document.getElementById('pixel-box').classList.add('jump-joy');
+      
+      // Arm celebration pose
+      document.getElementById('boy-arms').innerHTML = `
+        <rect x="25" y="40" width="3" height="16" fill="#D2B48C" transform="rotate(-45 25 40)"/> 
+        <rect x="58" y="40" width="3" height="16" fill="#D2B48C" transform="rotate(45 58 40)"/>`;
+      
+      document.getElementById('girl-arms').innerHTML = `
+        <rect x="105" y="40" width="3" height="16" fill="#FFE4E1" transform="rotate(-45 105 40)"/> 
+        <rect x="136" y="40" width="3" height="16" fill="#FFE4E1" transform="rotate(45 136 40)"/>`;
+
+      document.getElementById('bubble').style.display = 'none';
+      
+      // Update with Centered Text and Larger Font
+      document.getElementById('main-ui').innerHTML = `
+        <div class="success-text">
+            <div class="pixel-stage jump-joy">${document.getElementById('pixel-box').innerHTML}</div>
+            <h1 style="font-size: 5rem; margin-bottom: 5px;">YAAAY!!! 🥰</h1>
+            <h2 style="font-size: 2.2rem; color: #fff; margin: 0;">${herName}, you’re my Valentine 💕</h2>
+            <p style="font-size: 2.2rem; font-weight: 900; color: #fff; margin-top: 30px; text-shadow: 2px 2px 10px rgba(0,0,0,0.2);">
+               Watch tayo movie!! 🚌😁
+            </p>
+        </div>
+      `;
+      
+      document.body.style.background = "linear-gradient(135deg, #6a11cb, #2575fc)";
+      setInterval(createHeart, 100);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart-bg";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
